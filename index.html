@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แดชบอร์ดยุทธศาสตร์ ความเสี่ยง และงบประมาณ ปี 2570 — โรงพยาบาลวังชิ้น</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f4f7fa;
+      --card: #ffffff;
+      --border: #d9e2ec;
+      --card-border: #d9e2ec;
+      --foreground: #102a43;
+      --muted-foreground: #486581;
+      --placeholder: #829ab1;
+      --primary: #0d3b66;
+      --primary-foreground: #ffffff;
+      --accent: #e3f2fd;
+      --success: #2a9d8f;
+      --warning: #d97706;
+      --error: #c1121f;
+      --chart-1: #0077b6;
+      --chart-2: #0096c7;
+      --chart-3: #2a9d8f;
+      --chart-4: #4361ee;
+    }
+    body { font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif; }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+            EXECUTIVE DASHBOARD
+          </span>
+          <span class="text-xs text-[var(--muted-foreground)]">คณะกรรมการบริหารโรงพยาบาล (กกบ.) • ปีงบประมาณ 2569–2570</span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+          แดชบอร์ดยุทธศาสตร์ ความเสี่ยงทางคลินิก และแผนงบประมาณ — โรงพยาบาลวังชิ้น
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          สังเคราะห์แบบบูรณาการจาก Service Profile ครบ 23 หน่วยงาน เทียบกับแผนเงินบำรุงและงบเสื่อม ปี 2570
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <button id="btnResetDemo" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-[var(--foreground)] transition">
+          รีเซ็ตตัวกรอง
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Summary Row -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <div class="text-xs text-[var(--muted-foreground)]">ขอบเขตการสังเคราะห์</div>
+        <div class="text-2xl sm:text-3xl font-bold text-[var(--chart-1)] tabular-nums">23 หน่วยงาน</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Service Profile ครบ 4 กลุ่มภารกิจ</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <div class="text-xs text-[var(--muted-foreground)]">ความเสี่ยงวิกฤตสูงสุด</div>
+        <div class="text-2xl sm:text-3xl font-bold text-[var(--error)] tabular-nums">10 ประเด็น</div>
+        <div class="text-xs text-[var(--muted-foreground)]">เชิงระบบ 8 • เฉพาะจุด 2 (ER/LR)</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <div class="text-xs text-[var(--muted-foreground)]">งบปี 2570 ปิดจุดเสี่ยงแล้ว</div>
+        <div class="text-2xl sm:text-3xl font-bold text-[var(--success)] tabular-nums">993,400 บ.</div>
+        <div class="text-xs text-[var(--muted-foreground)]">6 กลุ่มรายการเด่น (กู้ชีพ/Kiosk/UPS)</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <div class="text-xs text-[var(--muted-foreground)]">ช่องว่างงบเร่งด่วน (Unfunded)</div>
+        <div class="text-2xl sm:text-3xl font-bold text-[var(--warning)] tabular-nums">8 ช่องว่าง</div>
+        <div class="text-xs text-[var(--muted-foreground)]">เสนอทบทวนเพิ่ม 10 รายการ (3 แหล่งทุน)</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+      <button class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition" role="tab" aria-selected="true" data-tab="swot">
+        1. ภาพรวม SWOT &amp; TOWS
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition" role="tab" aria-selected="false" data-tab="risk">
+        2. เมทริกซ์ 10 ความเสี่ยงวิกฤต
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition" role="tab" aria-selected="false" data-tab="budget">
+        3. งบประมาณ 2570 &amp; จำลองจัดสรรงบ
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition" role="tab" aria-selected="false" data-tab="roadmap">
+        4. แผน Q1–Q4 &amp; มติ กกบ.
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: SWOT & TOWS ==================== -->
+    <main id="panel-swot" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Weaknesses Frequency Chart -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">ความถี่จุดอ่อนเชิงระบบ (คลิกแท่งเพื่อดูหน่วยงาน)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">สกัดจาก Service Profile ทั้ง 23 หน่วยงาน</p>
+            </div>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--error)]/15 text-[var(--error)]">Weaknesses</span>
+          </div>
+          <div id="weaknessBars" class="space-y-3"></div>
+          <div id="swotDetailBox" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">คลิกที่แท่งกราฟด้านบนเพื่อดูรายชื่อหน่วยงานและรายละเอียด</div>
+            <div class="text-[var(--muted-foreground)]">แสดงข้อมูลจริงจากเอกสาร Service Profile ทั้ง 23 แผนก</div>
+          </div>
+        </div>
+
+        <!-- Strengths Frequency Chart -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">จุดแข็งหลักระดับโรงพยาบาล (คลิกเพื่อดูรายละเอียด)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">ฐานความเชี่ยวชาญ Zero Harm และนวัตกรรมดิจิทัล</p>
+            </div>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)]">Strengths</span>
+          </div>
+          <div id="strengthBars" class="space-y-3"></div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-xs font-bold text-[var(--chart-2)]">โอกาสภายนอก (O)</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+                Smart Hospital, 30 บาทรักษาทุกที่, กองทุน สปสช./อบจ./กปท., MOPH-PHR, พชอ.วังชิ้น
+              </p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-xs font-bold text-[var(--warning)]">อุปสรรคภายนอก (T)</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+                สังคมสูงวัย, หญิงตั้งครรภ์ใช้สารเสพติด 12.12%, ส่งต่อภูเขาไกล, ฝุ่น PM 2.5, ไฟตก, PDPA
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOWS Matrix 2x2 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold">ตารางกลยุทธ์ระดับโรงพยาบาล (Hospital-Wide TOWS Matrix)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">จับคู่ปัจจัยภายในและภายนอกสู่ทิศทางกลยุทธ์ 4 มิติ</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="towsGrid"></div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 2: RISK HEATMAP & TOP 10 ==================== -->
+    <main id="panel-risk" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Interactive 5x5 Heatmap -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="text-base font-bold">Risk Heatmap 5×5 (คลิกหมายเลขเพื่อเจาะลึก)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">แกนตั้ง = ความรุนแรง (Impact) • แกนนอน = โอกาสเกิด (Likelihood)</p>
+          </div>
+          <div class="overflow-x-auto">
+            <div id="heatmapContainer" class="min-w-[300px]"></div>
+          </div>
+          <div id="riskInspector" class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2 text-xs">
+            <div class="font-bold text-[var(--foreground)]">เลือกจุดความเสี่ยง #1–#10 ในตารางหรือ Heatmap เพื่อดูมาตรการเร่งด่วน</div>
+          </div>
+        </div>
+
+        <!-- Filterable Risk List -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h2 class="text-base font-bold">10 ความเสี่ยงวิกฤตระดับโรงพยาบาล</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <button class="filter-pill px-2.5 py-1 rounded-md text-xs border border-[var(--border)]" aria-pressed="true" data-risk-filter="all">ทั้งหมด (10)</button>
+              <button class="filter-pill px-2.5 py-1 rounded-md text-xs border border-[var(--border)]" aria-pressed="false" data-risk-filter="systemic">เชิงระบบ (8)</button>
+              <button class="filter-pill px-2.5 py-1 rounded-md text-xs border border-[var(--border)]" aria-pressed="false" data-risk-filter="dept">เฉพาะจุด (2)</button>
+            </div>
+          </div>
+          <input id="riskSearch" type="text" placeholder="ค้นหาความเสี่ยง หรือชื่อหน่วยงาน (เช่น ER, ห้องคลอด, ยา, ไฟฟ้า)..." class="w-full px-3 py-2 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 px-2 w-8">#</th>
+                  <th class="py-2 px-2">ประเด็นความเสี่ยง</th>
+                  <th class="py-2 px-2">ประเภท</th>
+                  <th class="py-2 px-2">ระดับ</th>
+                </tr>
+              </thead>
+              <tbody id="riskTableBody" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 3: BUDGET 2570 & SIMULATOR ==================== -->
+    <main id="panel-budget" class="hidden space-y-5">
+      <!-- Interactive Budget Simulator Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">เครื่องมือจำลองการทบทวนงบประมาณ ปี 2570 (10 รายการเร่งด่วน)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">ติ๊กเลือก/ยกเลิกรายการ หรือกรองตามแหล่งงบประมาณ เพื่อคำนวณยอดวงเงินประกอบการพิจารณาในที่ประชุม กกบ.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button class="filter-pill px-2.5 py-1 rounded-md text-xs border border-[var(--border)]" aria-pressed="true" data-src-filter="all">ทุกแหล่งทุน</button>
+            <button class="filter-pill px-2.5 py-1 rounded-md text-xs border border-[var(--border)]" aria-pressed="false" data-src-filter="hospital">เงินบำรุง รพ.</button>
+            <button class="filter-pill px-2.5 py-1 rounded-md text-xs border border-[var(--border)]" aria-pressed="false" data-src-filter="depreciation">งบเสื่อมจังหวัด/เขต</button>
+            <button class="filter-pill px-2.5 py-1 rounded-md text-xs border border-[var(--border)]" aria-pressed="false" data-src-filter="pao">กองทุน อบจ.แพร่</button>
+          </div>
+        </div>
+
+        <!-- Live Totals -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">รายการที่เลือกอนุมัติ</div>
+            <div id="simCount" class="text-xl font-bold text-[var(--primary)] tabular-nums mt-0.5">10 / 10 รายการ</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">ประมาณการขั้นต่ำ – สูงสุด (งบลงทุน/ครุภัณฑ์)</div>
+            <div id="simRange" class="text-xl font-bold text-[var(--warning)] tabular-nums mt-0.5">0 บ.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">งบดำเนินงานรายเดือน (เวร Standby พขร.)</div>
+            <div id="simMonthly" class="text-xl font-bold text-[var(--chart-2)] tabular-nums mt-0.5">15,000 – 20,000 บ./ด.</div>
+          </div>
+        </div>
+
+        <!-- Proposal Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2 w-8">เลือก</th>
+                <th class="py-2 px-2">รายการเสนอทบทวน / บรรจุเพิ่ม</th>
+                <th class="py-2 px-2">หน่วยงาน</th>
+                <th class="py-2 px-2">วงเงินประมาณการ (บาท)</th>
+                <th class="py-2 px-2">แหล่งทุน</th>
+                <th class="py-2 px-2">ความเสี่ยงที่แก้ไข</th>
+              </tr>
+            </thead>
+            <tbody id="proposalTableBody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Already Funded Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold">รายการงบประมาณ ปี 2570 ที่บรรจุแล้วและปิดความเสี่ยงได้ตรงจุด</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">รวม 6 กลุ่มรายการเด่น มูลค่ารวม 993,400 บาท</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)]">บรรจุในแผนแล้ว</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2">หน่วยงาน</th>
+                <th class="py-2 px-2">รายการครุภัณฑ์/ระบบ</th>
+                <th class="py-2 px-2 text-right">วงเงิน (บาท)</th>
+                <th class="py-2 px-2">จุดเสี่ยงที่ปิดได้</th>
+              </tr>
+            </thead>
+            <tbody id="fundedTableBody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 4: ROADMAP & EXECUTIVE DECISIONS ==================== -->
+    <main id="panel-roadmap" class="hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">แผนปฏิบัติการเร่งด่วนรายไตรมาส (Action Plan Q1–Q4)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">สามารถติ๊กช่องทำเครื่องหมายเพื่อติดตามความคืบหน้าในที่ประชุมได้ทันที</p>
+          </div>
+          <div class="text-xs font-semibold text-[var(--primary)]" id="roadmapProgress">ความคืบหน้า: 0 / 16 งาน (0%)</div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--border)]">
+          <div id="roadmapBar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3" id="quarterGrid"></div>
+      </div>
+
+      <!-- Executive Decisions -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-base font-bold">ประเด็นเสนอขอมติเห็นชอบจากคณะกรรมการบริหารโรงพยาบาล (กกบ.)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--chart-1)]">มติที่ 1 • นโยบายและคุณภาพข้อมูล</div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">
+              ประกาศบังคับใช้มาตรฐานการระบุตัวตน <strong>Two Identifiers 100%</strong> ทุกจุดบริการ และแต่งตั้งคณะกรรมการ <strong>Pre-Audit เวชระเบียนประจำเดือน</strong> เพื่อยกระดับค่า CMI จาก 0.51
+            </p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--warning)]">มติที่ 2 • เกลี่ยเงินบำรุงภายใน</div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">
+              อนุมัติหลักการเกลี่ยเงินบำรุง (~2.5 แสนบาท) สำหรับซ่อมน้ำรั่วปฐมภูมิ จุดแยก TB ห้องอาหารสายยาง คอมพ์จ่ายยา วิทยุ รปภ. และกรอบค่าตอบแทนเวร Standby พขร. 24 ชม.
+            </p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--success)]">มติที่ 3 • ยื่นคำของบภายนอก</div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">
+              มอบหมายทีมยุทธศาสตร์จัดทำคำขอ <strong>งบเสื่อมจังหวัด 30%</strong> (ตู้ ATS/MA เครื่องปั่นไฟ, Spirometer, โคมไฟ OR) และ <strong>กองทุนฟื้นฟูฯ อบจ.แพร่</strong> (เครื่อง Deep Heat)
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    // ==================== DATA ====================
+    const WEAKNESSES = [
+      { label: "ขาดแคลนอัตรากำลัง / เวรเดี่ยว", count: 18, pct: 78, depts: "ER, ผู้ป่วยนอก, หอผู้ป่วยใน, ห้องคลอด, ห้องผ่าตัด, ไอที, เวชระเบียน, การเงิน, เภสัชกรรม, รังสี, แล็บ, กายภาพ, โภชนาการ, ยานพาหนะ, รปภ., เปล, พัสดุฯ, แพทย์แผนไทย", note: "ขาดแพทย์/พยาบาลเฉพาะทาง ER, พยาบาลคัดกรองเหลือ 75%, ไม่มีวิสัญญี, ไอที 2 คนดูแล 360 ชิ้น, รปภ. 3 คน (เวรละ 1 คน), นักรังสี 2 คนรับ 24,000 ภาพ/ปี" },
+      { label: "กายภาพ สิ่งแวดล้อม & ไฟฟ้าสำรอง", count: 14, pct: 61, depts: "พัสดุฯ, ไอที, ปฐมภูมิ, ทันตกรรม, ผู้ป่วยนอก, โภชนาการ, รังสี, แล็บ, ER, กายภาพ, เวชระเบียน, รปภ., เปล, เภสัชกรรม", note: "ระบบไฟฟ้าสำรองไม่พร้อมใช้งานต่อเนื่อง 3 ปี, น้ำฝนรั่วซึมคลินิกปฐมภูมิ, ห้องทันตกรรมขาดโซนปนเปื้อน IC, OPD ขาดจุดแยกโรค TB, โรงครัวขาดห้องเตรียมอาหารทางสายยาง" },
+      { label: "ระบุตัวตนผิดพลาด & ส่งมอบงาน", count: 13, pct: 57, depts: "ER, ผู้ป่วยนอก, เภสัชกรรม, รังสี, ประกันสุขภาพฯ, เวชระเบียน, กายภาพ, โภชนาการ, หอผู้ป่วยใน, แล็บ, รปภ., เปล, ทันตกรรม", note: "ER ระบุตัวตน/สิทธิผิด 5-10 ครั้ง/ด., ถ่ายภาพรังสีผิดคน 3 ครั้งในครึ่งปี, จ่ายยาผิดเกินเกณฑ์ (0.11/1,000 ใบสั่งยา) และพบ Med Error ระดับ E จำนวน 1 ครั้ง" },
+      { label: "ตัวชี้วัดคลินิกบางตัวยังไม่ผ่านเกณฑ์", count: 11, pct: 48, depts: "ห้องคลอด, ผู้ป่วยนอก, เภสัชกรรม, ปฐมภูมิ, ทันตกรรม, แล็บ, รังสี, เวชระเบียน, ER, กายภาพ, หอผู้ป่วยใน", note: "ตกเลือดหลังคลอด PPH 6.06% (เป้า <3%), ทารกขาดออกซิเจน 30/1,000, คุมค่า INR วาร์ฟารินได้ 41.29% (เป้า >=60%), ค่า CMI ต่ำ (0.51-0.54), EMS ออกใน 5 นาทีได้ 81.05%" }
+    ];
+
+    const STRENGTHS = [
+      { label: "วัฒนธรรม 2P Safety & CQI", count: 16, pct: 70, depts: "ER, OPD, IPD, ห้องคลอด, OR, กายภาพ, ทันตกรรม, โภชนาการ, เปล, เภสัชฯ, แล็บ, แพทย์แผนไทย, ธุรการ, ยานพาหนะ, รปภ., พัสดุฯ", note: "ความพึงพอใจผู้รับบริการเฉลี่ย >90% (OPD 92.06%, NCD 95.85%, OR 95%) และงานพัสดุผ่านประเมินคุณธรรมความโปร่งใส (ITA) เต็ม 100%" },
+      { label: "มาตรฐานคลินิกมุ่งสู่ Zero Harm", count: 15, pct: 65, depts: "ER, กายภาพ, OR, ห้องคลอด, IPD, OPD, เภสัชฯ, แล็บ, รังสี, แพทย์แผนไทย, ทันตกรรม, เปล, ยานพาหนะ, รปภ., โภชนาการ", note: "อัตราตายมารดาและทารกปริกำเนิดเป็น 0 ต่อเนื่อง, ปลอดการติดเชื้อแผลผ่าตัดสะอาด 3 ปี, ไม่ให้เลือดผิดคน 6 ปี, ไม่แพ้ยาซ้ำ, อุบัติเหตุรถส่งต่อเป็น 0" },
+      { label: "เทคโนโลยีดิจิทัล & นวัตกรรมบริการ", count: 14, pct: 61, depts: "ไอที, เภสัชฯ, รังสี, แล็บ, ประกันสุขภาพฯ, เวชระเบียน, OPD, IPD, ห้องคลอด, ธุรการ, พัสดุฯ, ประชาสัมพันธ์, ยานพาหนะ, ทันตกรรม", note: "Health Rider ส่งยาใน 24 ชม. ลดรอรับยาเหลือ 7.28 นาที, HbA1c ทราบผล 1 ชม., PACS 4 นาที, Tele-consult รพ.แพร่, HosOffice ลดเอกสารหาย 98%" },
+      { label: "เครือข่ายปฐมภูมิและการประสานงาน", count: 12, pct: 52, depts: "ปฐมภูมิ, OPD, IPD, ห้องคลอด, ER, เภสัชฯ, กายภาพ, แพทย์แผนไทย, ทันตกรรม, ประกันสุขภาพฯ, เวชระเบียน, โภชนาการ", note: "บูรณาการดูแลต่อเนื่องร่วม รพ.สต. 7 ตำบล 1 เทศบาล, PCC, COC/Home Ward และโรงพยาบาลแม่ข่าย" }
+    ];
+
+    const TOWS = [
+      { code: "SO", title: "กลยุทธ์เชิงรุก (SO Strategies)", badge: "var(--success)", items: [
+        "SO1 – Smart Community Hospital: ขยาย Health Rider, Telemedicine, ตรวจแล็บด่วน เชื่อม MOPH-PHR ลดแออัด",
+        "SO2 – ระดมทุนภาคีเครือข่าย: ขับเคลื่อน พชอ./อปท. ขอรับงบ อบจ. และ กปท. ขยายศูนย์ฟื้นฟูและ Home Ward",
+        "SO3 – รพ.คุณธรรมและความรอบรู้: ใช้สื่อ 5 ช่องทางเชิงรุก และรักษามาตรฐาน ITA 100%"
+      ]},
+      { code: "WO", title: "กลยุทธ์เชิงแก้ไข (WO Strategies)", badge: "var(--chart-1)", items: [
+        "WO1 – ปิดจุดเสี่ยง 2P Safety: บังคับใช้ Two Identifiers 100% ควบคู่ Smart Queue และบาร์โค้ดสายรัดข้อมือ",
+        "WO2 – ปรับปรุงกายภาพ & ไฟฟ้า: ของบลงทุนระบบไฟฟ้าสำรอง ซ่อมน้ำรั่วปฐมภูมิ จัดโซนแยกโรคตามเกณฑ์ IC",
+        "WO3 – บริหารคิวและฐานข้อมูล: นัดเหลื่อมเวลา ตั้งทีม Audit เวชระเบียนยกระดับ CMI และสร้างศูนย์ติดตามแผน"
+      ]},
+      { code: "ST", title: "กลยุทธ์เชิงป้องกัน (ST Strategies)", badge: "var(--warning)", items: [
+        "ST1 – รับมือสูงวัยและ PM 2.5: ผสานคลินิก NCD กายภาพ แพทย์แผนไทย ฟื้นฟูสมรรถภาพปอดก่อนฤดูหมอกควัน",
+        "ST2 – ส่งต่อปลอดภัย (Safe Refer): ใช้ Tele-consult รพ.แพร่ เรียลไทม์ ตรวจความพร้อมรถและ พขร. 100%",
+        "ST3 – ธรรมาภิบาลข้อมูล PDPA: คุมสิทธิ์การเข้าถึงภาพถ่ายรังสีและเวชระเบียนอย่างเคร่งครัด"
+      ]},
+      { code: "WT", title: "กลยุทธ์เชิงรับ (WT Strategies)", badge: "var(--error)", items: [
+        "WT1 – ปฏิรูปกำลังคนยืดหยุ่น: พัฒนาทักษะข้ามสายงาน (Cross-training) จัดเวร Standby พขร. 24 ชม.",
+        "WT2 – เกราะกฎหมาย & แผน BCP: ซ้อมแผน Code White ร่วมตำรวจ จัดทำแผน BCP ระบบสาธารณูปโภค",
+        "WT3 – ปิดช่องโหว่การเงิน: ระบบ Double Check สิทธิ เร่งสรุปเวชระเบียนลดการถูกปฏิเสธจ่าย"
+      ]}
+    ];
+
+    // impact: 1..5 (5=Catastrophic), likelihood: 1..5 (5=Very High)
+    const RISKS = [
+      { id: 1, title: "ระบบไฟฟ้าสำรองและไอทีหลักไม่เสถียร", type: "systemic", level: "วิกฤต", impact: 5, likelihood: 3, depts: "พัสดุฯ, ไอที, รังสี, แล็บ, ER, หอผู้ป่วย, ห้องคลอด (14 แผนก)", effect: "เครื่องช่วยชีวิตและเครื่องวิเคราะห์หยุดทำงาน Server ล่ม บริการหยุดชะงักทั้งโรงพยาบาล", action: "ปรับปรุงตู้สวิตช์อัตโนมัติ (ATS) ติดตั้ง UPS ขนาดใหญ่ และทำ MA เครื่องกำเนิดไฟฟ้าทุกสัปดาห์" },
+      { id: 2, title: "การระบุตัวผู้ป่วยผิดพลาดในจุดส่งมอบงาน", type: "systemic", level: "สูงมาก", impact: 4, likelihood: 4, depts: "ER, ผู้ป่วยนอก, รังสี, ห้องยา, แล็บ, โภชนาการ, เปล (13 แผนก)", effect: "วินิจฉัย ให้ยา ถ่ายภาพรังสี หรือให้อาหารผิดคน อันตรายถึงชีวิตและบันทึกสิทธิคลาดเคลื่อน", action: "บังคับใช้ Two Identifiers 100% ห้ามเปิดประตูเข้าตรวจก่อนเรียกชื่อ และเร่งติดตั้ง Smart Queue" },
+      { id: 3, title: "วิกฤตอัตรากำลังและภาระงานล้นเกิน", type: "systemic", level: "สูง", impact: 3, likelihood: 5, depts: "ER, OPD, IPD, ห้องคลอด, ไอที, รังสี, รปภ., เปล (18 แผนก)", effect: "บุคลากรหมดไฟ เกิดความผิดพลาดจากการล้า คัดกรองล่าช้า เสี่ยงภัยเวรเดี่ยว", action: "วางระบบ Backup Pool จ้างผู้ช่วยพยาบาลช่วยงานเอกสาร จัดเวรเหลื่อมเวลาชั่วโมงเร่งด่วน" },
+      { id: 4, title: "ความล่าช้าในระบบส่งต่อวิกฤต (EMS/Refer)", type: "systemic", level: "วิกฤต", impact: 5, likelihood: 3, depts: "ER, ยานพาหนะ, ห้องคลอด, หอผู้ป่วย, เปล, ประกันสุขภาพฯ (6 แผนก)", effect: "ผู้ป่วยวิกฤตได้รับการรักษาล่าช้า เสี่ยงเสียชีวิตหรือทรุดลงระหว่างเดินทางบนเส้นทางภูเขา", action: "จัดตารางเวร Standby พขร. 24 ชม. ใช้ Tele-consult และตรวจความพร้อมรถพยาบาล 100%" },
+      { id: 5, title: "ภาวะตกเลือดหลังคลอด (PPH) & ทารกขาดออกซิเจน", type: "dept", level: "วิกฤต", impact: 5, likelihood: 2, depts: "ห้องคลอด, ปฐมภูมิ, หอผู้ป่วยใน, ER (4 แผนก)", effect: "มารดาช็อก ทารกสมองพิการหรือเสียชีวิต เสี่ยงฟ้องร้องคดีทางการแพทย์", action: "บังคับใช้ Partograph ตรวจคลื่นหัวใจทารกทุก 15 นาที ใช้ถุงตวงเลือด และส่งต่อตามเกณฑ์เคร่งครัด" },
+      { id: 6, title: "การตรวจรักษาแทนแพทย์นอกเวลาหลัง 20.00 น.", type: "dept", level: "สูงมาก", impact: 4, likelihood: 3, depts: "ER, หอผู้ป่วยใน, ห้องคลอด (3 แผนก)", effect: "ประเมินความรุนแรงคลาดเคลื่อน รักษาล่าช้าในเคสวิกฤต และเสี่ยงข้อพิพาททางกฎหมาย", action: "ปรับแนวทางปฏิบัติฯ กำหนดเกณฑ์โทรรายงานแพทย์เวรทันที และจัดแพทย์เวรตรวจช่วงหัวค่ำ" },
+      { id: 7, title: "ความคลาดเคลื่อนทางยาและการบริหารยาเสี่ยงสูง", type: "systemic", level: "สูงมาก", impact: 4, likelihood: 3, depts: "เภสัชกรรม, OPD, IPD, ปฐมภูมิ (8 แผนก)", effect: "ผู้ป่วยได้รับยาผิดชนิด/ผิดขนาด แพ้ยารุนแรง และคุมค่า INR วาร์ฟารินไม่ได้ตามเป้า", action: "วางระบบ Double Check ก่อนจ่ายยาทุกครั้ง ติดตั้ง Pop-up Alert แพ้ยา และ QR Code แนะนำยา" },
+      { id: 8, title: "ข้อจำกัดกายภาพและมาตรฐานควบคุมการติดเชื้อ (IC)", type: "systemic", level: "สูง", impact: 3, likelihood: 4, depts: "OPD, ปฐมภูมิ, ทันตกรรม, โภชนาการ, OR (8 แผนก)", effect: "เสี่ยงแพร่เชื้อวัณโรคใน OPD อาหารทางสายยางและเครื่องมือแพทย์เสี่ยงปนเปื้อนเชื้อโรค", action: "จัดระเบียงเป็นจุดพักคอยแยก TB กั้นโซนปนเปื้อนห้องทันตกรรม และซ่อมหลังคาน้ำรั่วปฐมภูมิ" },
+      { id: 9, title: "คุณภาพข้อมูลเวชระเบียนและค่า CMI ต่ำ (0.51)", type: "systemic", level: "ปานกลาง-สูง", impact: 3, likelihood: 4, depts: "เวชระเบียน, ประกันสุขภาพฯ, การเงิน, องค์กรแพทย์ (5 แผนก)", effect: "สูญเสียรายได้ชดเชย DRG เสี่ยงถูก สปสช. ปฏิเสธจ่ายหรือเรียกเงินคืน", action: "ตั้งคณะกรรมการ Audit เวชระเบียนสุ่มตรวจทุกเดือน ทำคู่มือรหัสโรค และล็อกสิทธิ์แก้ไขในระบบ" },
+      { id: 10, title: "เหตุความรุนแรงในสถานพยาบาลและการละเมิด PDPA", type: "systemic", level: "สูง", impact: 4, likelihood: 2, depts: "รปภ., ER, ประชาสัมพันธ์, เวชระเบียน (7 แผนก)", effect: "บุคลากรบาดเจ็บ ทรัพย์สินสูญหาย และถูกฟ้องร้องจากการละเมิดข้อมูลสุขภาพ", action: "ซ้อมแผน Code White ร่วมตำรวจ ติดตั้ง QR Guard Tour และคุมสิทธิ์เข้าถึงข้อมูลอย่างเคร่งครัด" }
+    ];
+
+    const PROPOSALS = [
+      { id: 1, item: "ปรับปรุงตู้สวิตช์อัตโนมัติ (ATS) & สัญญา MA เครื่องกำเนิดไฟฟ้า", dept: "พัสดุและซ่อมบำรุง", min: 150000, max: 250000, monthly: false, srcKey: "depreciation", srcLabel: "งบเสื่อมจังหวัด (30%)", risk: "ปิดความเสี่ยงไฟสำรองไม่พร้อมใช้งาน 3 ปี" },
+      { id: 2, item: "ซ่อมแซมหลังคา/จุดน้ำรั่วซึม & กั้นห้องตรวจคลินิกปฐมภูมิ", dept: "ปฐมภูมิและองค์รวม", min: 80000, max: 120000, monthly: false, srcKey: "hospital", srcLabel: "เงินบำรุง (สิ่งก่อสร้าง)", risk: "ป้องกันน้ำฝนรั่ว ผ่านมาตรฐาน IC และ PDPA" },
+      { id: 3, item: "เครื่องตรวจสมรรถภาพปอด (Spirometer)", dept: "ผู้ป่วยนอก (OPD)", min: 80000, max: 120000, monthly: false, srcKey: "depreciation", srcLabel: "งบเสื่อมหน่วย/เขต (20%)", risk: "คัดกรอง COPD/Asthma รับมือวิกฤต PM 2.5" },
+      { id: 4, item: "ปรับปรุงระเบียงด้านนอกเป็นจุดพักคอยแยกโรค TB Fast-Track", dept: "ผู้ป่วยนอก / IC", min: 40000, max: 60000, monthly: false, srcKey: "hospital", srcLabel: "เงินบำรุง (สิ่งก่อสร้าง)", risk: "ลดความเสี่ยงแพร่เชื้อวัณโรคใน OPD" },
+      { id: 5, item: "ปรับปรุงและกั้นห้องแยกเตรียมอาหารทางสายยางปลอดเชื้อ", dept: "โภชนาการ / IC", min: 50000, max: 70000, monthly: false, srcKey: "hospital", srcLabel: "เงินบำรุง (สิ่งก่อสร้าง)", risk: "ป้องกันการปนเปื้อนแบคทีเรียในอาหารสายยาง" },
+      { id: 6, item: "โคมไฟผ่าตัด LED และชุดเครื่องมือผ่าตัดมาตรฐาน", dept: "ห้องผ่าตัด (OR)", min: 60000, max: 100000, monthly: false, srcKey: "depreciation", srcLabel: "งบเสื่อมหน่วยบริการ (70%)", risk: "เสริมความปลอดภัยในการทำหัตถการผ่าตัดเล็ก" },
+      { id: 7, item: "เครื่องให้ความร้อนลึก (Deep Heat แบบ Large Area)", dept: "กายภาพบำบัด", min: 100000, max: 150000, monthly: false, srcKey: "pao", srcLabel: "กองทุน อบจ.แพร่", risk: "ลดระยะเวลารอคอยผู้ป่วยฟื้นฟูสมรรถภาพ" },
+      { id: 8, item: "เครื่องคอมพิวเตอร์สำหรับจุดจ่ายยาผู้ป่วยนอก", dept: "เภสัชกรรม", min: 32000, max: 32000, monthly: false, srcKey: "hospital", srcLabel: "เงินบำรุง (ครุภัณฑ์)", risk: "ลดคิวหน่วงเวลาและป้องกันจ่ายยาผิดพลาด" },
+      { id: 9, item: "วิทยุสื่อสารประจำจุด 3 เครื่อง & ปุ่มเตือนภัย Code White", dept: "รปภ. / ER", min: 25000, max: 35000, monthly: false, srcKey: "hospital", srcLabel: "เงินบำรุง (ครุภัณฑ์)", risk: "เพิ่มช่องทางขอความช่วยเหลือเมื่อเกิดเหตุรุนแรง" },
+      { id: 10, item: "กรอบค่าตอบแทนตารางเวร Standby พขร. 24 ชั่วโมง", dept: "ยานพาหนะ / ER", min: 15000, max: 20000, monthly: true, srcKey: "hospital", srcLabel: "เงินบำรุง (ฉ.5/OT)", risk: "ขจัดปัญหาไม่มี พขร. ออกรับส่งต่อผู้ป่วยซ้อน" }
+    ];
+
+    const FUNDED = [
+      { dept: "งานอุบัติเหตุและฉุกเฉิน", item: "เครื่องกระตุกหัวใจไบเฟสิก + O₂/CO₂ (งบเสื่อม)", amt: 450000, risk: "ทดแทนเครื่องปี 2558 ช่วยกู้ชีพผู้ป่วย ESI R/E & STEMI" },
+      { dept: "งานห้องคลอด", item: "เครื่องช่วยหายใจทารก T-Piece Resuscitator (เงินบำรุง)", amt: 13000, risk: "ปิดความเสี่ยงทารกขาดออกซิเจน (Birth Asphyxia)" },
+      { dept: "หอผู้ป่วยใน (IPD)", item: "Laryngoscope 2 ชุด, รถฉีดยา, เครื่องวัดความดัน 15 เครื่อง", amt: 97500, risk: "เฝ้าระวัง EWS ป้องกันภาวะหัวใจหยุดเต้นโดยไม่คาดคิด" },
+      { dept: "ยืนยันสิทธิ & ไอที", item: "ตู้ Smart Kiosk (150,000) + Smart Card Reader 12 ตัว", amt: 158400, risk: "ปิดช่องโหว่ยืนยันตัวตนล่าช้าและลงทะเบียนสิทธิผิดพลาด" },
+      { dept: "เทคนิคการแพทย์", item: "UPS 3,000 VA (45,000) + เครื่องปั่นตกตะกอน (150,000)", amt: 195000, risk: "ปกป้องตู้เลือด/น้ำยาจากไฟตก และลดเวลารอผลแล็บ" },
+      { dept: "สิ่งแวดล้อม (ENV)", item: "ถังดับเพลิงเคมีแห้ง 20 ถัง + ไฟฉุกเฉิน 19 เครื่อง", amt: 79500, risk: "ทดแทนอุปกรณ์เสื่อมสภาพ เสริมความปลอดภัยอัคคีภัย" }
+    ];
+
+    const QUARTERS = [
+      { q: "Q1 (ต.ค. – ธ.ค.)", color: "var(--chart-1)", tasks: [
+        "ประกาศนโยบาย Two Identifiers 100% ทุกจุดบริการ",
+        "แต่งตั้งคณะกรรมการ Pre-Audit เวชระเบียน (ยกระดับ CMI)",
+        "อนุมัติตารางเวร Standby พขร. 24 ชม.",
+        "ยื่นคำของบเสื่อมจังหวัด 30% และกองทุน อบจ.แพร่"
+      ]},
+      { q: "Q2 (ม.ค. – มี.ค.)", color: "var(--success)", tasks: [
+        "ปรับปรุงตู้ ATS และทำสัญญา MA เครื่องปั่นไฟหลัก",
+        "ซ่อมหลังคาน้ำรั่วปฐมภูมิ + แยกจุดพักคอยโรค TB",
+        "กั้นห้องเตรียมอาหารทางสายยางปลอดเชื้อ งานโภชนาการ",
+        "ซ้อมแผนเผชิญเหตุ Code White ร่วม สภ.วังชิ้น"
+      ]},
+      { q: "Q3 (เม.ย. – มิ.ย.)", color: "var(--warning)", tasks: [
+        "ติดตั้ง Smart Kiosk, คอมพ์จ่ายยา และวิทยุสื่อสาร รปภ.",
+        "ติดตั้ง Spirometer, โคมไฟผ่าตัด OR และ Deep Heat",
+        "ประเมินผลตัวชี้วัด PPH, INR และ Med Error รายไตรมาส",
+        "พัฒนาแดชบอร์ดติดตามแผนเงินบำรุงแบบเรียลไทม์"
+      ]},
+      { q: "Q4 (ก.ค. – ก.ย.)", color: "var(--chart-4)", tasks: [
+        "สรุปผล CQI และความก้าวหน้าครบทั้ง 23 หน่วยงาน",
+        "ทบทวน Risk Register และแผนความต่อเนื่อง BCP",
+        "ประเมินความพร้อมรับการเยี่ยมสำรวจรับรองคุณภาพ HA",
+        "จัดทำแผนยุทธศาสตร์และคำของบประมาณปีถัดไป"
+      ]}
+    ];
+
+    // ==================== STATE ====================
+    let activeRiskFilter = "all";
+    let activeSrcFilter = "all";
+    let selectedProposals = new Set(PROPOSALS.map(p => p.id));
+    let completedTasks = new Set();
+
+    // ==================== RENDER TAB 1: SWOT & TOWS ====================
+    function renderSwot() {
+      const wEl = document.getElementById("weaknessBars");
+      wEl.innerHTML = WEAKNESSES.map((w, i) => `
+        <button data-swot-type="W" data-idx="${i}" class="w-full text-left group focus:outline-none">
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-semibold group-hover:text-[var(--primary)] transition">${w.label}</span>
+            <span class="font-bold text-[var(--error)] tabular-nums">${w.count} / 23 แผนก (${w.pct}%)</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div class="h-full rounded-full transition-all" style="width:${w.pct}%; background-color: var(--error); opacity:${1 - i*0.12}"></div>
+          </div>
+        </button>
+      `).join("");
+
+      const sEl = document.getElementById("strengthBars");
+      sEl.innerHTML = STRENGTHS.map((s, i) => `
+        <button data-swot-type="S" data-idx="${i}" class="w-full text-left group focus:outline-none">
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-semibold group-hover:text-[var(--primary)] transition">${s.label}</span>
+            <span class="font-bold text-[var(--success)] tabular-nums">${s.count} / 23 แผนก (${s.pct}%)</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div class="h-full rounded-full transition-all" style="width:${s.pct}%; background-color: var(--success); opacity:${1 - i*0.1}"></div>
+          </div>
+        </button>
+      `).join("");
+
+      document.querySelectorAll("[data-swot-type]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const isW = btn.dataset.swotType === "W";
+          const item = (isW ? WEAKNESSES : STRENGTHS)[Number(btn.dataset.idx)];
+          document.getElementById("swotDetailBox").innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-[var(--foreground)]">${item.label} (${item.count} หน่วยงาน)</span>
+              <span class="px-2 py-0.5 rounded text-xs font-semibold" style="background:${isW ? 'var(--error)' : 'var(--success)'}; color:#fff">${isW ? 'จุดอ่อน' : 'จุดแข็ง'}</span>
+            </div>
+            <p class="text-[var(--foreground)] leading-relaxed">${item.note}</p>
+            <p class="text-[var(--muted-foreground)]"><strong>หน่วยงานที่เกี่ยวข้อง:</strong> ${item.depts}</p>
+          `;
+        });
+      });
+
+      document.getElementById("towsGrid").innerHTML = TOWS.map(t => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-xs font-bold text-white" style="background:${t.badge}">${t.code}</span>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">${t.title}</h3>
+          </div>
+          <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] leading-relaxed list-disc pl-4">
+            ${t.items.map(it => `<li>${it}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    // ==================== RENDER TAB 2: RISK HEATMAP & LIST ====================
+    function inspectRisk(id) {
+      const r = RISKS.find(x => x.id === id);
+      if (!r) return;
+      const lvlColor = r.level === "วิกฤต" ? "var(--error)" : (r.level === "สูงมาก" ? "var(--warning)" : "var(--chart-1)");
+      document.getElementById("riskInspector").innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-sm text-[var(--foreground)]">#${r.id} ${r.title}</span>
+          <span class="px-2 py-0.5 rounded text-xs font-bold text-white shrink-0" style="background:${lvlColor}">${r.level}</span>
+        </div>
+        <div class="text-[var(--muted-foreground)]"><strong>หน่วยงาน:</strong> ${r.depts}</div>
+        <div class="text-[var(--foreground)]"><strong>ผลกระทบ:</strong> ${r.effect}</div>
+        <div class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+          <strong class="text-[var(--primary)]">แนวทางลดความเสี่ยงเร่งด่วน:</strong> ${r.action}
+        </div>
+      `;
+    }
+
+    function renderHeatmap() {
+      const grid = {};
+      RISKS.forEach(r => {
+        const key = `${r.impact}-${r.likelihood}`;
+        if (!grid[key]) grid[key] = [];
+        grid[key].push(r);
+      });
+
+      const impactLabels = ["5 วิกฤต", "4 สูงมาก", "3 สูง", "2 ปานกลาง", "1 ต่ำ"];
+      let html = `<div class="grid grid-cols-6 gap-1 text-center text-xs">`;
+      for (let imp = 5; imp >= 1; imp--) {
+        html += `<div class="flex items-center justify-end pr-1.5 font-semibold text-[var(--muted-foreground)]">${impactLabels[5 - imp]}</div>`;
+        for (let lik = 1; lik <= 5; lik++) {
+          const score = imp * lik;
+          let bg = "rgba(42,157,143,0.16)";
+          if (score >= 15) bg = "rgba(193,18,31,0.28)";
+          else if (score >= 10) bg = "rgba(217,119,6,0.26)";
+          else if (score >= 6) bg = "rgba(245,158,11,0.16)";
+          const items = grid[`${imp}-${lik}`] || [];
+          const pills = items.map(r => `<button data-inspect="${r.id}" class="w-6 h-6 rounded-full font-bold text-xs bg-[var(--primary)] text-[var(--primary-foreground)] hover:scale-110 transition shadow-sm" title="${r.title}">${r.id}</button>`).join("");
+          html += `<div class="min-h-[42px] rounded-md border border-[var(--border)] flex flex-wrap items-center justify-center gap-1 p-1" style="background:${bg}">${pills}</div>`;
+        }
+      }
+      html += `<div></div><div class="text-[var(--muted-foreground)] pt-1">1 น้อย</div><div class="text-[var(--muted-foreground)] pt-1">2 บ้าง</div><div class="text-[var(--muted-foreground)] pt-1">3 กลาง</div><div class="text-[var(--muted-foreground)] pt-1">4 บ่อย</div><div class="text-[var(--muted-foreground)] pt-1">5 ถี่มาก</div>`;
+      html += `</div>`;
+      document.getElementById("heatmapContainer").innerHTML = html;
+
+      document.querySelectorAll("[data-inspect]").forEach(b => {
+        b.addEventListener("click", () => inspectRisk(Number(b.dataset.inspect)));
+      });
+    }
+
+    function renderRiskTable() {
+      const q = document.getElementById("riskSearch").value.trim().toLowerCase();
+      const filtered = RISKS.filter(r => {
+        if (activeRiskFilter !== "all" && r.type !== activeRiskFilter) return false;
+        if (q && !(r.title + " " + r.depts + " " + r.action).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("riskTableBody").innerHTML = filtered.map(r => {
+        const badgeStyle = r.level === "วิกฤต" ? "background:var(--error);color:#fff" : (r.level === "สูงมาก" ? "background:var(--warning);color:#fff" : "background:var(--chart-1);color:#fff");
+        return `
+          <tr class="hover:bg-[var(--background)] cursor-pointer transition" data-row-risk="${r.id}">
+            <td class="py-2.5 px-2 font-bold">${r.id}</td>
+            <td class="py-2.5 px-2">
+              <div class="font-semibold text-[var(--foreground)]">${r.title}</div>
+              <div class="text-[var(--muted-foreground)]">${r.depts}</div>
+            </td>
+            <td class="py-2.5 px-2 whitespace-nowrap">${r.type === "systemic" ? "เชิงระบบ" : "เฉพาะจุด"}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded font-semibold" style="${badgeStyle}">${r.level}</span></td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="4" class="py-6 text-center text-[var(--muted-foreground)]">ไม่พบรายการที่ค้นหา</td></tr>`;
+
+      document.querySelectorAll("[data-row-risk]").forEach(tr => {
+        tr.addEventListener("click", () => inspectRisk(Number(tr.dataset.rowRisk)));
+      });
+    }
+
+    // ==================== RENDER TAB 3: BUDGET SIMULATOR ====================
+    const fmt = n => n.toLocaleString("th-TH");
+
+    function renderBudget() {
+      const visible = PROPOSALS.filter(p => activeSrcFilter === "all" || p.srcKey === activeSrcFilter);
+      document.getElementById("proposalTableBody").innerHTML = visible.map(p => {
+        const checked = selectedProposals.has(p.id) ? "checked" : "";
+        const amtText = p.min === p.max ? fmt(p.min) : `${fmt(p.min)} – ${fmt(p.max)}${p.monthly ? " /ด." : ""}`;
+        return `
+          <tr class="hover:bg-[var(--background)] transition">
+            <td class="py-2.5 px-2 text-center">
+              <input type="checkbox" data-prop-chk="${p.id}" ${checked} class="w-4 h-4 accent-[var(--primary)] cursor-pointer" />
+            </td>
+            <td class="py-2.5 px-2 font-semibold text-[var(--foreground)]">${p.id}. ${p.item}</td>
+            <td class="py-2.5 px-2 text-[var(--muted-foreground)] whitespace-nowrap">${p.dept}</td>
+            <td class="py-2.5 px-2 font-bold tabular-nums whitespace-nowrap">${amtText}</td>
+            <td class="py-2.5 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)]">${p.srcLabel}</span></td>
+            <td class="py-2.5 px-2 text-[var(--muted-foreground)]">${p.risk}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-prop-chk]").forEach(chk => {
+        chk.addEventListener("change", () => {
+          const id = Number(chk.dataset.propChk);
+          if (chk.checked) selectedProposals.add(id);
+          else selectedProposals.delete(id);
+          updateBudgetTotals();
+        });
+      });
+
+      document.getElementById("fundedTableBody").innerHTML = FUNDED.map(f => `
+        <tr class="hover:bg-[var(--background)]">
+          <td class="py-2.5 px-2 font-semibold whitespace-nowrap">${f.dept}</td>
+          <td class="py-2.5 px-2">${f.item}</td>
+          <td class="py-2.5 px-2 text-right font-bold tabular-nums text-[var(--success)]">${fmt(f.amt)}</td>
+          <td class="py-2.5 px-2 text-[var(--muted-foreground)]">${f.risk}</td>
+        </tr>
+      `).join("");
+
+      updateBudgetTotals();
+    }
+
+    function updateBudgetTotals() {
+      const visibleSelected = PROPOSALS.filter(p => (activeSrcFilter === "all" || p.srcKey === activeSrcFilter) && selectedProposals.has(p.id));
+      const oneTime = visibleSelected.filter(p => !p.monthly);
+      const monthly = visibleSelected.filter(p => p.monthly);
+      const sumMin = oneTime.reduce((a, b) => a + b.min, 0);
+      const sumMax = oneTime.reduce((a, b) => a + b.max, 0);
+      const mMin = monthly.reduce((a, b) => a + b.min, 0);
+      const mMax = monthly.reduce((a, b) => a + b.max, 0);
+
+      document.getElementById("simCount").textContent = `${visibleSelected.length} / ${PROPOSALS.filter(p => activeSrcFilter === "all" || p.srcKey === activeSrcFilter).length} รายการ`;
+      document.getElementById("simRange").textContent = sumMin === sumMax ? `${fmt(sumMin)} บ.` : `${fmt(sumMin)} – ${fmt(sumMax)} บ.`;
+      document.getElementById("simMonthly").textContent = mMax > 0 ? `${fmt(mMin)} – ${fmt(mMax)} บ./ด.` : "0 บ./ด.";
+    }
+
+    // ==================== RENDER TAB 4: ROADMAP ====================
+    function renderRoadmap() {
+      let tid = 0;
+      document.getElementById("quarterGrid").innerHTML = QUARTERS.map(q => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden flex flex-col">
+          <div class="px-3.5 py-2.5 font-bold text-xs text-white" style="background:${q.color}">${q.q}</div>
+          <div class="p-3.5 space-y-2.5 flex-1">
+            ${q.tasks.map(t => {
+              const id = `t${tid++}`;
+              const checked = completedTasks.has(id) ? "checked" : "";
+              return `
+                <label class="flex items-start gap-2 text-xs cursor-pointer">
+                  <input type="checkbox" data-task-id="${id}" ${checked} class="mt-0.5 w-4 h-4 accent-[var(--success)] shrink-0" />
+                  <span class="${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'} leading-snug">${t}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-task-id]").forEach(chk => {
+        chk.addEventListener("change", () => {
+          const id = chk.dataset.taskId;
+          if (chk.checked) completedTasks.add(id);
+          else completedTasks.delete(id);
+          renderRoadmap();
+        });
+      });
+
+      const pct = Math.round((completedTasks.size / 16) * 100);
+      document.getElementById("roadmapProgress").textContent = `ความคืบหน้า: ${completedTasks.size} / 16 งาน (${pct}%)`;
+      document.getElementById("roadmapBar").style.width = `${pct}%`;
+    }
+
+    // ==================== EVENTS ====================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        const target = btn.dataset.tab;
+        ["swot", "risk", "budget", "roadmap"].forEach(id => {
+          document.getElementById(`panel-${id}`).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    document.querySelectorAll("[data-risk-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-risk-filter]").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        activeRiskFilter = btn.dataset.riskFilter;
+        renderRiskTable();
+      });
+    });
+
+    document.getElementById("riskSearch").addEventListener("input", renderRiskTable);
+
+    document.querySelectorAll("[data-src-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-src-filter]").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        activeSrcFilter = btn.dataset.srcFilter;
+        renderBudget();
+      });
+    });
+
+    document.getElementById("btnResetDemo").addEventListener("click", () => {
+      activeRiskFilter = "all";
+      activeSrcFilter = "all";
+      selectedProposals = new Set(PROPOSALS.map(p => p.id));
+      completedTasks = new Set();
+      document.getElementById("riskSearch").value = "";
+      document.querySelectorAll("[data-risk-filter]").forEach(b => b.setAttribute("aria-pressed", b.dataset.riskFilter === "all" ? "true" : "false"));
+      document.querySelectorAll("[data-src-filter]").forEach(b => b.setAttribute("aria-pressed", b.dataset.srcFilter === "all" ? "true" : "false"));
+      renderRiskTable();
+      renderBudget();
+      renderRoadmap();
+    });
+
+    // Init
+    renderSwot();
+    renderHeatmap();
+    inspectRisk(1);
+    renderRiskTable();
+    renderBudget();
+    renderRoadmap();
+  </script>
+</body>
+</html>
